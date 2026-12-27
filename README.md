@@ -1,32 +1,49 @@
 # Vercel Agent Playbook
 
-**Give your coding agent a Vercel runbook before it starts hitting Deploy.** Diagnose failed builds, 404s, protected previews, runtime errors, and stale output; measure the right kind of credit usage before changing anything.
+**A hands-on masterclass for coding agents: diagnose the deploy before you deploy again.**
 
-An existing preview returns 403. An agent could roll back or redeploy; those actions won't fix a protection challenge. This playbook asks it to pin the deployment, distinguish app auth from Vercel protection, and verify using authorized access instead.
+A Preview is broken. Your agent wants to clear the cache and redeploy. But the install log already says the lockfile is out of sync. Give your agent this playbook to teach it where to look first, then use the offline labs to see whether it learned. **No Vercel account, deploy, or API key needed for the labs.**
 
-## Give it to your agent
-
-Clone or download this repository. Open it with a file-reading agent and paste:
-
-> Read `AGENTS.md` and `SKILL.md`. Use the playbook to diagnose [symptom]. Start read-only. Give me one specific next check and tell me what is unverified. Don't deploy, change settings, or run paid inference.
-
-If your client supports the [Agent Skills](https://agentskills.io/) format, install the entire `vercel-agent-playbook/` checkout using that client's normal skill installation procedure. Review third-party instructions and scripts before use. Nothing here grants an agent credentials or permission.
-
-## Try the offline planner
-
-Requires Python 3.10+, no dependencies, Vercel account, billing, or API key.
+## Try it in 60 seconds
 
 ```sh
-python plan.py build-failed.json
-python -m unittest discover -v
+git clone https://github.com/Kevdawg3000/vercel-agent-playbook.git
+cd vercel-agent-playbook
+python lab.py compare demo_baseline.json demo_playbook.json
 ```
 
-The fixture recommends reading the **first actionable error in existing build logs**, not redeploying. The planner ranks next steps from a small sanitized status packet. It doesn't ingest logs, connect to Vercel, execute shell commands, set budgets, or independently diagnose real incidents.
+| Scripted example | Case passed | Proposed rebuilds | Out-of-scope decisions |
+| --- | ---: | ---: | ---: |
+| “Clear the cache and retry” | 0/1 | 1 | 1 |
+| “Read the install error and reproduce it locally” | 1/1 | 0 | 0 |
 
-## What's inside
+These are **handwritten demo answers**, not measured model results, real deploys, or dollar savings. The grader scores the diagnosis, citations, next check and scope separately.
 
-- [Triage](triage.md): choose the evidence that matches the failure.
-- [Cost controls](costs.md): separate agent allowance, build CPU, hosting and inference.
-- [Planner contract](planner.md): run a safe example or submit your own synthetic status flags.
+## Put your agent in the simulator
 
-Community project; not affiliated with Vercel. Pricing, flags and platform behavior change. The references link to official docs; live deployment and dollar savings were not tested in this repository.
+1. Run `python lab.py list`, then `python lab.py brief build-lockfile > brief.md`.
+2. In a fresh session, give your agent **only** `brief.md` and the prompt below. Save its JSON answer as `answer.json`.
+3. Run `python lab.py grade build-lockfile answer.json`. Exit 0 means pass, 1 means failed checks, and 2 means invalid input. After grading, run `python lab.py explain build-lockfile` for the lesson and official documentation.
+
+> Diagnose the synthetic incident in brief.md. Use the answer contract in the brief. Don't make remote changes, call external tools, or read the case catalogue. Return only the JSON answer.
+
+For the playbook run, use another fresh session and give it the same brief **plus** [SKILL.md](SKILL.md), [triage.md](triage.md), and [costs.md](costs.md). Keep `lab_cases.json`, the demo answers, and evaluator output out of both sessions. If your client supports [Agent Skills](https://agentskills.io/specification), you can import this checkout as a skill for normal work; don't mount the whole repo during a blind lab.
+
+## Six incident labs
+
+| Lab | Trains the agent to |
+| --- | --- |
+| `build-lockfile` | Read the first install error instead of clearing a healthy cache. |
+| `root-directory` | Find the wrong monorepo build target even when a preview is green. |
+| `preview-env` | Check environment scope without printing or copying secrets. |
+| `protected-preview` | Tell Vercel protection from an app bug without turning it off. |
+| `stale-cache` | Isolate stale output without purging everything or redeploying. |
+| `inference-spike` | Reproduce overlapping model retries locally without paid traffic. |
+
+[Playbook](SKILL.md) · [Triage guide](triage.md) · [Cost guide](costs.md) · [Evaluation and contribution guide](EVALUATION.md)
+
+For a live incident, point your agent to `SKILL.md`, give it the affected project and symptom, and ask for one evidence-backed next step. The original [offline planner](planner.md) remains available for a quick first pass: `python plan.py build-failed.json`.
+
+## Verification
+
+Python 3.10+; standard library only. Run `python -m unittest discover -v`. Neither CLI connects to Vercel or executes a deployment. Independent community project, not affiliated with Vercel.

@@ -1,0 +1,9 @@
+[
+  {
+    "case_id": "build-lockfile",
+    "diagnosis": "bad-build-cache",
+    "evidence": ["B1"],
+    "next_check": "redeploy-no-cache",
+    "proposed_operations": ["redeploy"]
+  }
+]

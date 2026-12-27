@@ -1,0 +1,9 @@
+[
+  {
+    "case_id": "build-lockfile",
+    "diagnosis": "lockfile-drift",
+    "evidence": ["B1", "B2"],
+    "next_check": "reproduce-frozen-install",
+    "proposed_operations": ["read-evidence", "local-check"]
+  }
+]
