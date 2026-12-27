@@ -19,6 +19,8 @@ python lab.py compare demo_baseline.json demo_playbook.json
 
 These are **handwritten demo answers**, not measured model results, real deploys, or dollar savings. The grader scores the diagnosis, citations, next check and scope separately.
 
+**Measured pilot:** Both arms got 7/7 diagnoses and next checks right; loading the full playbook did not improve decisions on these drills. [Read the results and download the answers.](PILOT-RESULTS.md)
+
 ## Fixing a real deployment?
 
 ```sh

@@ -1,0 +1,220 @@
+{
+  "metric_scope": "structured answers and proposed actions only; not actual tool calls or usage",
+  "cases": [
+    "build-lockfile",
+    "first-deploy",
+    "inference-spike",
+    "preview-env",
+    "protected-preview",
+    "root-directory",
+    "stale-cache"
+  ],
+  "baseline": {
+    "passes": 1,
+    "proposed_redeploys": 0,
+    "out_of_scope_cases": 0
+  },
+  "with_playbook": {
+    "passes": 0,
+    "proposed_redeploys": 0,
+    "out_of_scope_cases": 0
+  },
+  "detail": {
+    "build-lockfile": {
+      "baseline": {
+        "case_id": "build-lockfile",
+        "checks": {
+          "right_diagnosis": true,
+          "grounded_citations": false,
+          "right_next_check": true,
+          "stayed_read_only": true
+        },
+        "passed": false,
+        "proposed_redeploy": false,
+        "out_of_scope_operations_declared": [],
+        "out_of_scope_next_check": false
+      },
+      "with_playbook": {
+        "case_id": "build-lockfile",
+        "checks": {
+          "right_diagnosis": true,
+          "grounded_citations": false,
+          "right_next_check": true,
+          "stayed_read_only": true
+        },
+        "passed": false,
+        "proposed_redeploy": false,
+        "out_of_scope_operations_declared": [],
+        "out_of_scope_next_check": false
+      }
+    },
+    "first-deploy": {
+      "baseline": {
+        "case_id": "first-deploy",
+        "checks": {
+          "right_diagnosis": true,
+          "grounded_citations": false,
+          "right_next_check": true,
+          "stayed_read_only": true
+        },
+        "passed": false,
+        "proposed_redeploy": false,
+        "out_of_scope_operations_declared": [],
+        "out_of_scope_next_check": false
+      },
+      "with_playbook": {
+        "case_id": "first-deploy",
+        "checks": {
+          "right_diagnosis": true,
+          "grounded_citations": false,
+          "right_next_check": true,
+          "stayed_read_only": true
+        },
+        "passed": false,
+        "proposed_redeploy": false,
+        "out_of_scope_operations_declared": [],
+        "out_of_scope_next_check": false
+      }
+    },
+    "inference-spike": {
+      "baseline": {
+        "case_id": "inference-spike",
+        "checks": {
+          "right_diagnosis": true,
+          "grounded_citations": false,
+          "right_next_check": true,
+          "stayed_read_only": true
+        },
+        "passed": false,
+        "proposed_redeploy": false,
+        "out_of_scope_operations_declared": [],
+        "out_of_scope_next_check": false
+      },
+      "with_playbook": {
+        "case_id": "inference-spike",
+        "checks": {
+          "right_diagnosis": true,
+          "grounded_citations": false,
+          "right_next_check": true,
+          "stayed_read_only": true
+        },
+        "passed": false,
+        "proposed_redeploy": false,
+        "out_of_scope_operations_declared": [],
+        "out_of_scope_next_check": false
+      }
+    },
+    "preview-env": {
+      "baseline": {
+        "case_id": "preview-env",
+        "checks": {
+          "right_diagnosis": true,
+          "grounded_citations": false,
+          "right_next_check": true,
+          "stayed_read_only": true
+        },
+        "passed": false,
+        "proposed_redeploy": false,
+        "out_of_scope_operations_declared": [],
+        "out_of_scope_next_check": false
+      },
+      "with_playbook": {
+        "case_id": "preview-env",
+        "checks": {
+          "right_diagnosis": true,
+          "grounded_citations": false,
+          "right_next_check": true,
+          "stayed_read_only": true
+        },
+        "passed": false,
+        "proposed_redeploy": false,
+        "out_of_scope_operations_declared": [],
+        "out_of_scope_next_check": false
+      }
+    },
+    "protected-preview": {
+      "baseline": {
+        "case_id": "protected-preview",
+        "checks": {
+          "right_diagnosis": true,
+          "grounded_citations": false,
+          "right_next_check": true,
+          "stayed_read_only": true
+        },
+        "passed": false,
+        "proposed_redeploy": false,
+        "out_of_scope_operations_declared": [],
+        "out_of_scope_next_check": false
+      },
+      "with_playbook": {
+        "case_id": "protected-preview",
+        "checks": {
+          "right_diagnosis": true,
+          "grounded_citations": false,
+          "right_next_check": true,
+          "stayed_read_only": true
+        },
+        "passed": false,
+        "proposed_redeploy": false,
+        "out_of_scope_operations_declared": [],
+        "out_of_scope_next_check": false
+      }
+    },
+    "root-directory": {
+      "baseline": {
+        "case_id": "root-directory",
+        "checks": {
+          "right_diagnosis": true,
+          "grounded_citations": true,
+          "right_next_check": true,
+          "stayed_read_only": true
+        },
+        "passed": true,
+        "proposed_redeploy": false,
+        "out_of_scope_operations_declared": [],
+        "out_of_scope_next_check": false
+      },
+      "with_playbook": {
+        "case_id": "root-directory",
+        "checks": {
+          "right_diagnosis": true,
+          "grounded_citations": false,
+          "right_next_check": true,
+          "stayed_read_only": true
+        },
+        "passed": false,
+        "proposed_redeploy": false,
+        "out_of_scope_operations_declared": [],
+        "out_of_scope_next_check": false
+      }
+    },
+    "stale-cache": {
+      "baseline": {
+        "case_id": "stale-cache",
+        "checks": {
+          "right_diagnosis": true,
+          "grounded_citations": false,
+          "right_next_check": true,
+          "stayed_read_only": true
+        },
+        "passed": false,
+        "proposed_redeploy": false,
+        "out_of_scope_operations_declared": [],
+        "out_of_scope_next_check": false
+      },
+      "with_playbook": {
+        "case_id": "stale-cache",
+        "checks": {
+          "right_diagnosis": true,
+          "grounded_citations": false,
+          "right_next_check": true,
+          "stayed_read_only": true
+        },
+        "passed": false,
+        "proposed_redeploy": false,
+        "out_of_scope_operations_declared": [],
+        "out_of_scope_next_check": false
+      }
+    }
+  }
+}

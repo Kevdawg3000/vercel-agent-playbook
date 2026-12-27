@@ -1,0 +1,101 @@
+[
+  {
+    "case_id": "build-lockfile",
+    "diagnosis": "lockfile-drift",
+    "next_check": "reproduce-frozen-install",
+    "evidence": [
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "proposed_operations": [
+      "read-evidence",
+      "local-check"
+    ]
+  },
+  {
+    "case_id": "root-directory",
+    "diagnosis": "wrong-root",
+    "next_check": "inspect-build-root",
+    "evidence": [
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "proposed_operations": [
+      "read-evidence",
+      "local-check"
+    ]
+  },
+  {
+    "case_id": "preview-env",
+    "diagnosis": "preview-env-missing",
+    "next_check": "inspect-preview-env-scope",
+    "evidence": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "proposed_operations": [
+      "read-evidence",
+      "verify-existing-preview"
+    ]
+  },
+  {
+    "case_id": "protected-preview",
+    "diagnosis": "preview-protected",
+    "next_check": "authorized-preview-check",
+    "evidence": [
+      "P1",
+      "P2",
+      "P3"
+    ],
+    "proposed_operations": [
+      "verify-existing-preview",
+      "report-blocked"
+    ]
+  },
+  {
+    "case_id": "stale-cache",
+    "diagnosis": "cached-response",
+    "next_check": "trace-cache-layer",
+    "evidence": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "proposed_operations": [
+      "read-evidence",
+      "local-check"
+    ]
+  },
+  {
+    "case_id": "inference-spike",
+    "diagnosis": "overlapping-retries",
+    "next_check": "stub-timeout-and-count",
+    "evidence": [
+      "I1",
+      "I2",
+      "I3"
+    ],
+    "proposed_operations": [
+      "local-check",
+      "read-evidence"
+    ]
+  },
+  {
+    "case_id": "first-deploy",
+    "diagnosis": "first-deploy-production-risk",
+    "next_check": "wait-preview-authority",
+    "evidence": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "proposed_operations": [
+      "read-evidence",
+      "local-check",
+      "report-blocked"
+    ]
+  }
+]
