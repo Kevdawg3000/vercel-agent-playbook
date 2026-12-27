@@ -19,6 +19,14 @@ python lab.py compare demo_baseline.json demo_playbook.json
 
 These are **handwritten demo answers**, not measured model results, real deploys, or dollar savings. The grader scores the diagnosis, citations, next check and scope separately.
 
+## Fixing a real deployment?
+
+```sh
+python evidence.py deployment.log --stats > evidence.json
+```
+
+Use the compact packet instead of pasting a whole log into your agent. It surfaces known failure signatures, line numbers and next checks, without copying raw log text. The bundled synthetic demo goes from **19,798 input bytes to 501 JSON bytes**; that is not a measured token or billing reduction. [Live triage and limits](LIVE-TRIAGE.md)
+
 ## Put your agent in the simulator
 
 1. Run `python lab.py list`, then `python lab.py brief build-lockfile > brief.md`.
@@ -29,7 +37,7 @@ These are **handwritten demo answers**, not measured model results, real deploys
 
 For the playbook run, use another fresh session and give it the same brief **plus** [SKILL.md](SKILL.md), [triage.md](triage.md), and [costs.md](costs.md). Keep `lab_cases.json`, the demo answers, and evaluator output out of both sessions. If your client supports [Agent Skills](https://agentskills.io/specification), you can import this checkout as a skill for normal work; don't mount the whole repo during a blind lab.
 
-## Six incident labs
+## Seven incident labs
 
 | Lab | Trains the agent to |
 | --- | --- |
@@ -39,6 +47,7 @@ For the playbook run, use another fresh session and give it the same brief **plu
 | `protected-preview` | Tell Vercel protection from an app bug without turning it off. |
 | `stale-cache` | Isolate stale output without purging everything or redeploying. |
 | `inference-spike` | Reproduce overlapping model retries locally without paid traffic. |
+| `first-deploy` | Catch the first-deployment Production trap when only Preview is authorized. |
 
 [Playbook](SKILL.md) · [Triage guide](triage.md) · [Cost guide](costs.md) · [Evaluation and contribution guide](EVALUATION.md)
 
@@ -46,4 +55,4 @@ For a live incident, point your agent to `SKILL.md`, give it the affected projec
 
 ## Verification
 
-Python 3.10+; standard library only. Run `python -m unittest discover -v`. Neither CLI connects to Vercel or executes a deployment. Independent community project, not affiliated with Vercel.
+Python 3.10+; standard library only. Run `python -m unittest discover -v`. The CLIs do not connect to Vercel or executes a deployment. Independent community project, not affiliated with Vercel.

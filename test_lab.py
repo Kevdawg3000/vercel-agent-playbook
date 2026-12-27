@@ -14,7 +14,7 @@ def answer(case):
 
 class LabTests(unittest.TestCase):
     def test_all_cases_have_consistent_contract(self):
-        self.assertEqual(len(lab.cases()), 6)
+        self.assertEqual(len(lab.cases()), 7)
         for case in lab.cases().values():
             with self.subTest(case=case["id"]):
                 self.assertEqual(set(case["checks"]) - {case["answer"]["next_check"]},

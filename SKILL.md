@@ -13,6 +13,8 @@ license: MIT
 5. **Make or propose the smallest change.** Only take actions within the user's scope. A diagnosis does not authorize deployments, production promotion, rollbacks, DNS or access changes, migrations, paid tests, plan changes, top-ups, or spending-limit changes. Before any authorized remote mutation, restate target, expected effect, and recovery path. Never disable deployment protection to make a probe pass.
 6. **Verify the real path.** For an authorized release, confirm the intended commit and environment, exercise the affected route with an authorized read-only or synthetic check, and inspect one matching observation. If production changed, check the live alias too. Rollback does not undo external writes or migrations.
 
+For an existing, authorized local log, see [the compact evidence workflow](LIVE-TRIAGE.md). Use its packet to choose one narrow check, not as proof of root cause. Before any first deployment on a newly linked project, verify whether Vercel will use Production; do not deploy with Preview-only authorization if it will.
+
 Optional: read the packet schema in [planner.md](planner.md) and run the local planner with **sanitized status flags**, not raw logs. It prioritizes a check; it never contacts Vercel or establishes root cause.
 
 Return: target and scope; strongest observed evidence; likely cause or unknown; next action with authorization requirements; verification status; one relevant cost metric. Distinguish attempted, confirmed, and not checked.
